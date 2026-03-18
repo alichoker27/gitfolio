@@ -52,7 +52,7 @@ export default async function LandingPage() {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-sm font-medium mb-8 border border-blue-100">
           <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-          Free — Deploy to GitHub Pages instantly
+          Free Deploy to GitHub Pages instantly
         </div>
 
         {/* Headline */}
