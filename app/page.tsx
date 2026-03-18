@@ -1,103 +1,164 @@
-import Image from "next/image";
+/**
+ * app/page.tsx
+ * ─────────────────────────────────────────────────────────────
+ * Landing page — server component.
+ * If user is already authenticated, redirect to builder.
+ * Otherwise show the marketing landing page.
+ */
 
-export default function Home() {
+import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+
+export default async function LandingPage() {
+  // If already logged in — go straight to builder
+  const session = await auth();
+  if (session?.user) redirect("/builder");
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-white">
+      {/* ── Nav ── */}
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-100 max-w-6xl mx-auto">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+              />
+            </svg>
+          </div>
+          <span className="font-bold text-slate-900 text-lg">
+            Portfolio Builder
+          </span>
+        </div>
+        <Link
+          href="/login"
+          className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+        >
+          Get Started
+        </Link>
+      </nav>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+      {/* ── Hero ── */}
+      <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-sm font-medium mb-8 border border-blue-100">
+          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+          Free — Deploy to GitHub Pages instantly
+        </div>
+
+        {/* Headline */}
+        <h1 className="text-5xl sm:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight mb-6">
+          Your developer portfolio,{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600">
+            live in minutes
+          </span>
+        </h1>
+
+        {/* Subheadline */}
+        <p className="text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Fill in your details, pick a theme, and deploy directly to GitHub
+          Pages — no coding, no servers, no cost. Just your portfolio, live on
+          the internet.
+        </p>
+
+        {/* CTA */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            href="/login"
+            className="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all hover:shadow-lg hover:shadow-blue-200 text-lg"
+          >
+            Build my portfolio →
+          </Link>
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://github.com"
             target="_blank"
             rel="noopener noreferrer"
+            className="px-8 py-4 bg-slate-100 text-slate-700 font-semibold rounded-xl hover:bg-slate-200 transition-colors text-lg"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            View on GitHub
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* ── Features ── */}
+      <section className="max-w-5xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {[
+            {
+              icon: "⚡",
+              title: "Live Preview",
+              description:
+                "See your portfolio update in real-time as you type. No waiting, no refreshing.",
+            },
+            {
+              icon: "🎨",
+              title: "4 Beautiful Themes",
+              description:
+                "Choose from Minimal, Dark, Gradient, and Classic themes. All fully responsive.",
+            },
+            {
+              icon: "🚀",
+              title: "One-Click Deploy",
+              description:
+                "Deploy directly to GitHub Pages via the GitHub API. Live URL in under 60 seconds.",
+            },
+          ].map((feature) => (
+            <div
+              key={feature.title}
+              className="bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:bg-blue-50/30 transition-colors"
+            >
+              <div className="text-3xl mb-4">{feature.icon}</div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                {feature.title}
+              </h3>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── How it works ── */}
+      <section className="max-w-4xl mx-auto px-6 py-16 text-center">
+        <h2 className="text-3xl font-bold text-slate-900 mb-12">
+          How it works
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
+          {[
+            { step: "1", label: "Sign in", desc: "Connect with GitHub OAuth" },
+            {
+              step: "2",
+              label: "Fill details",
+              desc: "Name, bio, skills, projects",
+            },
+            { step: "3", label: "Pick theme", desc: "Choose your style" },
+            { step: "4", label: "Deploy", desc: "Live on GitHub Pages" },
+          ].map((item) => (
+            <div key={item.step} className="flex flex-col items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-blue-600 text-white font-bold text-lg flex items-center justify-center shadow-md shadow-blue-200">
+                {item.step}
+              </div>
+              <p className="font-semibold text-slate-800">{item.label}</p>
+              <p className="text-sm text-slate-400">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="border-t border-slate-100 py-8 text-center text-sm text-slate-400">
+        Built with Next.js 15 · Deployed on Vercel · Free forever
       </footer>
-    </div>
+    </main>
   );
 }

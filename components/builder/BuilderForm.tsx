@@ -1,0 +1,591 @@
+/**
+ * components/builder/BuilderForm.tsx
+ * ─────────────────────────────────────────────────────────────
+ * Multi-step portfolio builder form.
+ * Left panel of the split-screen builder UI.
+ * Manages all form state and step navigation.
+ */
+
+"use client";
+
+import { useState, useCallback } from "react";
+import { Input, Textarea } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
+import { Card, CardHeader, SectionLabel } from "@/components/ui/Card";
+import { StepNav, STEPS } from "@/components/builder/StepNav";
+import type {
+  PortfolioData,
+  FormStep,
+  Theme,
+  Project,
+} from "@/types/portfolio";
+
+// ── Default data ───────────────────────────────────────────────
+
+export const defaultPortfolioData: PortfolioData = {
+  name: "",
+  title: "",
+  bio: "",
+  skills: [],
+  projects: [],
+  socialLinks: { github: "", linkedin: "", twitter: "", website: "" },
+  theme: "minimal",
+  customCSS: "",
+};
+
+// ── Theme options ──────────────────────────────────────────────
+
+const THEME_OPTIONS: {
+  id: Theme;
+  label: string;
+  description: string;
+  gradient: string;
+}[] = [
+  {
+    id: "minimal",
+    label: "Minimal",
+    description: "Clean & professional",
+    gradient: "from-slate-100 to-slate-200",
+  },
+  {
+    id: "dark",
+    label: "Dark",
+    description: "Developer aesthetic",
+    gradient: "from-slate-800 to-slate-900",
+  },
+  {
+    id: "gradient",
+    label: "Gradient",
+    description: "Modern & colorful",
+    gradient: "from-blue-500 to-violet-600",
+  },
+  {
+    id: "classic",
+    label: "Classic",
+    description: "Corporate & formal",
+    gradient: "from-blue-900 to-blue-800",
+  },
+];
+
+// ── Props ──────────────────────────────────────────────────────
+
+interface BuilderFormProps {
+  data: PortfolioData;
+  onChange: (data: PortfolioData) => void;
+  onSave: () => Promise<void>;
+  isSaving: boolean;
+}
+
+// ── Component ──────────────────────────────────────────────────
+
+export function BuilderForm({
+  data,
+  onChange,
+  onSave,
+  isSaving,
+}: BuilderFormProps) {
+  const [currentStep, setCurrentStep] = useState<FormStep>("basic");
+  const [skillInput, setSkillInput] = useState("");
+  const [newProject, setNewProject] = useState<Project>({
+    title: "",
+    description: "",
+    url: "",
+    repoUrl: "",
+    techStack: [],
+  });
+  const [techInput, setTechInput] = useState("");
+
+  // ── Helpers ──────────────────────────────────────────────────
+
+  const update = useCallback(
+    (partial: Partial<PortfolioData>) => onChange({ ...data, ...partial }),
+    [data, onChange],
+  );
+
+  const currentStepIndex = STEPS.findIndex((s) => s.id === currentStep);
+  const isLastStep = currentStepIndex === STEPS.length - 1;
+  const isFirstStep = currentStepIndex === 0;
+
+  function goNext() {
+    if (!isLastStep) setCurrentStep(STEPS[currentStepIndex + 1].id);
+  }
+  function goPrev() {
+    if (!isFirstStep) setCurrentStep(STEPS[currentStepIndex - 1].id);
+  }
+
+  // ── Skills handlers ───────────────────────────────────────────
+
+  function addSkill() {
+    const trimmed = skillInput.trim();
+    if (!trimmed || data.skills.includes(trimmed) || data.skills.length >= 30)
+      return;
+    update({ skills: [...data.skills, trimmed] });
+    setSkillInput("");
+  }
+
+  function removeSkill(skill: string) {
+    update({ skills: data.skills.filter((s) => s !== skill) });
+  }
+
+  // ── Project handlers ──────────────────────────────────────────
+
+  function addTech() {
+    const trimmed = techInput.trim();
+    if (!trimmed || newProject.techStack.includes(trimmed)) return;
+    setNewProject((p) => ({ ...p, techStack: [...p.techStack, trimmed] }));
+    setTechInput("");
+  }
+
+  function removeTech(tech: string) {
+    setNewProject((p) => ({
+      ...p,
+      techStack: p.techStack.filter((t) => t !== tech),
+    }));
+  }
+
+  function addProject() {
+    if (!newProject.title.trim() || !newProject.description.trim()) return;
+    update({ projects: [...data.projects, newProject] });
+    setNewProject({
+      title: "",
+      description: "",
+      url: "",
+      repoUrl: "",
+      techStack: [],
+    });
+    setTechInput("");
+  }
+
+  function removeProject(index: number) {
+    update({ projects: data.projects.filter((_, i) => i !== index) });
+  }
+
+  // ── Render steps ──────────────────────────────────────────────
+
+  function renderStep() {
+    switch (currentStep) {
+      // ── Basic Info ──
+      case "basic":
+        return (
+          <div className="flex flex-col gap-5">
+            <Input
+              label="Full Name"
+              required
+              placeholder="e.g. Ali Shoker"
+              value={data.name}
+              onChange={(e) => update({ name: e.target.value })}
+              maxLength={100}
+              showCount
+            />
+            <Input
+              label="Job Title"
+              required
+              placeholder="e.g. Full Stack Developer"
+              value={data.title}
+              onChange={(e) => update({ title: e.target.value })}
+              maxLength={100}
+              showCount
+            />
+            <Textarea
+              label="Bio"
+              required
+              placeholder="Write a short description about yourself, your experience, and what you're passionate about..."
+              value={data.bio}
+              onChange={(e) => update({ bio: e.target.value })}
+              rows={5}
+              maxLength={1000}
+              showCount
+              helperText="Keep it concise — 2 to 4 sentences works best."
+            />
+          </div>
+        );
+
+      // ── Skills ──
+      case "skills":
+        return (
+          <div className="flex flex-col gap-5">
+            <div className="flex gap-2">
+              <Input
+                placeholder="e.g. TypeScript, React, Node.js"
+                value={skillInput}
+                onChange={(e) => setSkillInput(e.target.value)}
+                onKeyDown={(e) =>
+                  e.key === "Enter" && (e.preventDefault(), addSkill())
+                }
+                helperText="Press Enter or click Add to add a skill"
+              />
+              <Button
+                onClick={addSkill}
+                variant="secondary"
+                disabled={!skillInput.trim() || data.skills.length >= 30}
+                className="shrink-0 self-start mt-0"
+              >
+                Add
+              </Button>
+            </div>
+
+            {data.skills.length > 0 && (
+              <div>
+                <SectionLabel>
+                  Added skills ({data.skills.length}/30)
+                </SectionLabel>
+                <div className="flex flex-wrap gap-2">
+                  {data.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full text-sm"
+                    >
+                      {skill}
+                      <button
+                        onClick={() => removeSkill(skill)}
+                        className="text-blue-400 hover:text-blue-700 transition-colors"
+                        aria-label={`Remove ${skill}`}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {data.skills.length === 0 && (
+              <p className="text-sm text-slate-400 text-center py-6 border-2 border-dashed border-slate-200 rounded-lg">
+                No skills added yet — type above and press Enter
+              </p>
+            )}
+          </div>
+        );
+
+      // ── Projects ──
+      case "projects":
+        return (
+          <div className="flex flex-col gap-5">
+            {/* Add project form */}
+            <Card>
+              <CardHeader
+                title="Add a Project"
+                description="Fill in the details and click Add Project"
+              />
+              <div className="flex flex-col gap-4">
+                <Input
+                  label="Project Title"
+                  required
+                  placeholder="e.g. Portfolio Builder"
+                  value={newProject.title}
+                  onChange={(e) =>
+                    setNewProject((p) => ({ ...p, title: e.target.value }))
+                  }
+                  maxLength={100}
+                />
+                <Textarea
+                  label="Description"
+                  required
+                  placeholder="What does this project do? What problem does it solve?"
+                  value={newProject.description}
+                  onChange={(e) =>
+                    setNewProject((p) => ({
+                      ...p,
+                      description: e.target.value,
+                    }))
+                  }
+                  rows={3}
+                  maxLength={500}
+                />
+                <Input
+                  label="Live Demo URL"
+                  placeholder="https://my-project.vercel.app"
+                  value={newProject.url}
+                  onChange={(e) =>
+                    setNewProject((p) => ({ ...p, url: e.target.value }))
+                  }
+                />
+                <Input
+                  label="GitHub Repo URL"
+                  placeholder="https://github.com/username/project"
+                  value={newProject.repoUrl}
+                  onChange={(e) =>
+                    setNewProject((p) => ({ ...p, repoUrl: e.target.value }))
+                  }
+                />
+
+                {/* Tech stack */}
+                <div>
+                  <div className="flex gap-2">
+                    <Input
+                      label="Tech Stack"
+                      placeholder="e.g. React, TypeScript"
+                      value={techInput}
+                      onChange={(e) => setTechInput(e.target.value)}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && (e.preventDefault(), addTech())
+                      }
+                    />
+                    <Button
+                      onClick={addTech}
+                      variant="secondary"
+                      disabled={!techInput.trim()}
+                      className="shrink-0 self-end"
+                    >
+                      Add
+                    </Button>
+                  </div>
+                  {newProject.techStack.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {newProject.techStack.map((t) => (
+                        <span
+                          key={t}
+                          className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs"
+                        >
+                          {t}
+                          <button
+                            onClick={() => removeTech(t)}
+                            className="hover:text-red-500"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <Button
+                  onClick={addProject}
+                  disabled={
+                    !newProject.title.trim() ||
+                    !newProject.description.trim() ||
+                    data.projects.length >= 10
+                  }
+                  fullWidth
+                >
+                  + Add Project
+                </Button>
+              </div>
+            </Card>
+
+            {/* Project list */}
+            {data.projects.length > 0 && (
+              <div>
+                <SectionLabel>
+                  Added projects ({data.projects.length}/10)
+                </SectionLabel>
+                <div className="flex flex-col gap-2">
+                  {data.projects.map((project, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start justify-between gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-slate-800 truncate">
+                          {project.title}
+                        </p>
+                        <p className="text-xs text-slate-500 truncate mt-0.5">
+                          {project.description}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => removeProject(i)}
+                        className="text-slate-400 hover:text-red-500 transition-colors shrink-0 text-lg leading-none"
+                        aria-label={`Remove ${project.title}`}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+
+      // ── Social Links ──
+      case "social":
+        return (
+          <div className="flex flex-col gap-5">
+            <Input
+              label="GitHub"
+              placeholder="https://github.com/username"
+              value={data.socialLinks.github ?? ""}
+              onChange={(e) =>
+                update({
+                  socialLinks: { ...data.socialLinks, github: e.target.value },
+                })
+              }
+            />
+            <Input
+              label="LinkedIn"
+              placeholder="https://linkedin.com/in/username"
+              value={data.socialLinks.linkedin ?? ""}
+              onChange={(e) =>
+                update({
+                  socialLinks: {
+                    ...data.socialLinks,
+                    linkedin: e.target.value,
+                  },
+                })
+              }
+            />
+            <Input
+              label="Twitter / X"
+              placeholder="https://twitter.com/username"
+              value={data.socialLinks.twitter ?? ""}
+              onChange={(e) =>
+                update({
+                  socialLinks: { ...data.socialLinks, twitter: e.target.value },
+                })
+              }
+            />
+            <Input
+              label="Personal Website"
+              placeholder="https://yourwebsite.com"
+              value={data.socialLinks.website ?? ""}
+              onChange={(e) =>
+                update({
+                  socialLinks: { ...data.socialLinks, website: e.target.value },
+                })
+              }
+            />
+          </div>
+        );
+
+      // ── Theme ──
+      case "theme":
+        return (
+          <div className="flex flex-col gap-5">
+            <SectionLabel>Choose your theme</SectionLabel>
+            <div className="grid grid-cols-2 gap-3">
+              {THEME_OPTIONS.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => update({ theme: t.id })}
+                  className={[
+                    "relative flex flex-col overflow-hidden rounded-xl border-2 transition-all duration-150 text-left",
+                    data.theme === t.id
+                      ? "border-blue-500 shadow-md shadow-blue-100"
+                      : "border-slate-200 hover:border-slate-300",
+                  ].join(" ")}
+                  aria-pressed={data.theme === t.id}
+                >
+                  {/* Theme preview swatch */}
+                  <div
+                    className={`h-16 w-full bg-gradient-to-br ${t.gradient}`}
+                  />
+                  {/* Theme label */}
+                  <div className="p-3 bg-white">
+                    <p className="text-sm font-semibold text-slate-800">
+                      {t.label}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      {t.description}
+                    </p>
+                  </div>
+                  {/* Selected checkmark */}
+                  {data.theme === t.id && (
+                    <span className="absolute top-2 right-2 w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-3 h-3 text-white"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={3}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Custom CSS */}
+            <div className="mt-2">
+              <Textarea
+                label="Custom CSS (optional)"
+                placeholder="/* Add your own CSS overrides here */&#10;body { font-family: 'Your Font', sans-serif; }"
+                value={data.customCSS ?? ""}
+                onChange={(e) => update({ customCSS: e.target.value })}
+                rows={5}
+                maxLength={5000}
+                showCount
+                helperText="Advanced: override any theme styles with custom CSS."
+              />
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  }
+
+  // ── Main render ───────────────────────────────────────────────
+
+  return (
+    <div className="flex flex-col h-full">
+      {/* ── Header ── */}
+      <div className="px-5 py-4 border-b border-slate-200 bg-white shrink-0">
+        <h2 className="text-base font-semibold text-slate-900">
+          Portfolio Builder
+        </h2>
+        <p className="text-xs text-slate-400 mt-0.5">
+          Fill in your details to generate your portfolio
+        </p>
+      </div>
+
+      {/* ── Body ── */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Step navigator */}
+        <div className="w-44 shrink-0 border-r border-slate-100 bg-slate-50 p-3 overflow-y-auto">
+          <StepNav currentStep={currentStep} onStepClick={setCurrentStep} />
+        </div>
+
+        {/* Step content */}
+        <div className="flex-1 overflow-y-auto p-5">
+          <div className="mb-5">
+            <h3 className="text-base font-semibold text-slate-900">
+              {STEPS.find((s) => s.id === currentStep)?.label}
+            </h3>
+            <p className="text-xs text-slate-400 mt-0.5">
+              {STEPS.find((s) => s.id === currentStep)?.description}
+            </p>
+          </div>
+          {renderStep()}
+        </div>
+      </div>
+
+      {/* ── Footer — navigation + save ── */}
+      <div className="px-5 py-4 border-t border-slate-200 bg-white shrink-0 flex items-center justify-between gap-3">
+        <Button
+          variant="ghost"
+          onClick={goPrev}
+          disabled={isFirstStep}
+          size="sm"
+        >
+          ← Back
+        </Button>
+
+        <div className="flex items-center gap-2">
+          <Button
+            variant="secondary"
+            onClick={onSave}
+            loading={isSaving}
+            size="sm"
+          >
+            {isSaving ? "Saving..." : "Save"}
+          </Button>
+
+          {!isLastStep && (
+            <Button onClick={goNext} size="sm">
+              Next →
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

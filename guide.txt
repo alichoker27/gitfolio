@@ -1,0 +1,142 @@
+Welcome! Here's your complete guide as a first-time user.
+
+Step 1 — Sign In
+
+On the landing page, click "Build my portfolio →" or "Get Started"
+You'll be redirected to the login page
+Click "Continue with GitHub"
+GitHub opens — log in if needed
+A permissions screen appears asking you to authorize Portfolio Builder
+It requests repo access — this is required to deploy to GitHub Pages
+Click "Authorize"
+You'll be automatically redirected to the Builder page
+
+
+Step 2 — Fill in Basic Info
+You're now on the split-screen builder. Left side = form, right side = live preview.
+
+You'll see Step 1: Basic Info is active
+Fill in:
+
+Full Name — your real name e.g. Ali Shoker
+Job Title — e.g. Full Stack Developer
+Bio — 2-3 sentences about yourself
+
+
+Watch the right side update live as you type
+Click "Next →" when done
+
+
+Step 3 — Add Skills
+
+You're on Step 2: Skills
+Type a skill in the input e.g. TypeScript
+Press Enter or click "Add"
+Repeat for all your skills
+You'll see them appear as blue tags below
+To remove a skill click the × next to it
+Click "Next →" when done
+
+
+Step 4 — Add Projects
+
+You're on Step 3: Projects
+Fill in:
+
+Project Title — e.g. Portfolio Builder
+Description — what it does
+Live Demo URL — optional
+GitHub Repo URL — optional
+Tech Stack — type each tech and press Enter
+
+
+Click "+ Add Project"
+Repeat for up to 10 projects
+Click "Next →" when done
+
+
+Step 5 — Add Social Links
+
+You're on Step 4: Social
+Fill in any links you want:
+
+GitHub — https://github.com/yourusername
+LinkedIn — https://linkedin.com/in/yourusername
+Twitter/X — optional
+Website — optional
+
+
+Click "Next →" when done
+
+
+Step 6 — Choose a Theme
+
+You're on Step 5: Theme
+You'll see 4 theme cards:
+
+Minimal — clean white
+Dark — dark with neon accents
+Gradient — colorful modern
+Classic — navy sidebar
+
+
+Click any theme — the preview updates instantly on the right
+Optionally add Custom CSS at the bottom for overrides
+Click "Save" to save your progress
+
+
+Step 7 — Save Your Portfolio
+
+Click the "Save" button at the bottom of the form
+You'll see "Saved!" confirmation in green
+Your portfolio is now stored in MongoDB
+You can close the browser and come back — your data is saved
+
+
+Step 8 — Deploy to GitHub Pages
+
+Look at the bottom right of the screen
+You'll see the deploy section with a gradient button
+Click "Deploy to GitHub Pages"
+Watch the status text:
+
+Generating portfolio HTML...
+Connecting to GitHub...
+Then success ✅
+
+
+You'll see your live URL appear:
+
+  https://yourusername.github.io/my-portfolio
+
+Click it — your portfolio is live on the internet
+
+
+Note: GitHub Pages takes up to 60 seconds to go live after first deploy. If the link shows a 404, wait 1 minute and refresh.
+
+
+Step 9 — View Deployment History
+
+Click "Deployments" in the top navigation bar
+You'll see all your past deployments with:
+
+Status (Live / Failed)
+Repository name
+Live URL
+Date and commit SHA
+
+
+Click "Open ↗" on any deployment to visit it
+
+
+Step 10 — Update and Redeploy
+
+Go back to Builder
+Make any changes — the preview updates live
+Click "Save" to save changes
+Click "Deploy to GitHub Pages" again
+The same repo is updated with your new portfolio
+Changes go live within 60 seconds
+
+
+That's the full flow. Go ahead and start with Step 1 — sign in and tell me what happens!
