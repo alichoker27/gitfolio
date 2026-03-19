@@ -61,7 +61,7 @@ export function LoginForm() {
           <div className="flex items-center justify-center gap-3 mb-8 flex-wrap">
             {[
               { icon: FiZap, label: "Live Preview" },
-              { icon: FiLayout, label: "4 Themes" },
+              { icon: FiLayout, label: "6 Themes" },
               { icon: FiGlobe, label: "GitHub Pages" },
             ].map((f) => (
               <div

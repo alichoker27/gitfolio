@@ -8,8 +8,8 @@
 
 // ── Theme ──────────────────────────────────────────────────────
 
-/** The 4 available portfolio themes */
-export type Theme = "minimal" | "dark" | "gradient" | "classic";
+/** The 6 available portfolio themes */
+export type Theme = "minimal" | "dark" | "gradient" | "classic" | "neo" | "aerospace";
 
 // ── Project ────────────────────────────────────────────────────
 

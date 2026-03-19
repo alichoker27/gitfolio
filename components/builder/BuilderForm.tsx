@@ -65,6 +65,18 @@ const THEME_OPTIONS: {
     description: "Corporate & formal",
     gradient: "from-blue-900 to-blue-800",
   },
+  {
+    id: "neo",
+    label: "Neo Tech",
+    description: "Cyberpunk & futuristic",
+    gradient: "from-cyan-500 to-emerald-400",
+  },
+  {
+    id: "aerospace",
+    label: "Aerospace",
+    description: "Cinematic & spatial",
+    gradient: "from-indigo-900 via-slate-900 to-black",
+  },
 ];
 
 // ── Props ──────────────────────────────────────────────────────

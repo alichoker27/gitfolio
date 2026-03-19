@@ -58,7 +58,7 @@ const PortfolioSchema = z.object({
   socialLinks: SocialLinksSchema.optional().transform(
     (val) => val ?? { github: "", linkedin: "", twitter: "", website: "" },
   ),
-  theme: z.enum(["minimal", "dark", "gradient", "classic"]).default("minimal"),
+  theme: z.enum(["minimal", "dark", "gradient", "classic", "neo", "aerospace"]).default("minimal"),
   customCSS: z.string().max(5000).default(""),
 });
 

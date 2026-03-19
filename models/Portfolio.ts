@@ -158,7 +158,7 @@ const PortfolioSchema = new Schema<IPortfolio>(
     theme: {
       type: String,
       enum: {
-        values: ["minimal", "dark", "gradient", "classic"],
+        values: ["minimal", "dark", "gradient", "classic", "neo", "aerospace"],
         message: "{VALUE} is not a valid theme",
       },
       default: "minimal",
