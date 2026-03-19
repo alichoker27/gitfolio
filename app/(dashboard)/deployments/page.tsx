@@ -91,7 +91,7 @@ export default async function DeploymentsPage() {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900">Deployments</h1>
         <p className="text-slate-500 text-sm mt-1">
-          Your portfolio deployment history — last 20 deployments
+          Your portfolio deployment history last 20 deployments
         </p>
       </div>
 
