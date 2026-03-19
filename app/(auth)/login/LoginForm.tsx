@@ -1,8 +1,8 @@
 /**
  * app/(auth)/login/LoginForm.tsx
  * ─────────────────────────────────────────────────────────────
- * Client component — handles GitHub OAuth sign in.
- * Manages loading state and error display.
+ * Enhanced login form — consistent with landing page vision.
+ * Uses react-icons, subtle hover animations, and refined card design.
  */
 
 "use client";
@@ -11,6 +11,15 @@ import { useState } from "react";
 import { signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
+import {
+  FiCode,
+  FiArrowLeft,
+  FiGithub,
+  FiZap,
+  FiLayout,
+  FiGlobe,
+} from "react-icons/fi";
+import { SiGithub } from "react-icons/si";
 
 export function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
@@ -20,8 +29,6 @@ export function LoginForm() {
     try {
       setIsLoading(true);
       setError(null);
-      // callbackUrl is the correct option for client-side signIn from next-auth/react.
-      // redirectTo is a server-side-only option.
       await signIn("github", { callbackUrl: "/builder" });
     } catch {
       setError("Something went wrong. Please try again.");
@@ -31,73 +38,105 @@ export function LoginForm() {
 
   return (
     <div className="w-full max-w-md">
-      {/* Card */}
-      <div className="bg-white rounded-2xl shadow-xl shadow-slate-200 border border-slate-100 p-8">
-        {/* Logo */}
-        <div className="flex justify-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-200">
-            <svg
-              className="w-7 h-7 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-              />
-            </svg>
-          </div>
-        </div>
+      {/* ── Card ── */}
+      <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/80 border border-slate-100 overflow-hidden">
+        {/* Top accent bar */}
+        <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-violet-500 to-blue-500" />
 
-        {/* Heading */}
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-          <p className="text-slate-500 text-sm mt-1.5">
-            Sign in with GitHub to build and deploy your portfolio
+        <div className="p-8">
+          {/* Logo + brand */}
+          <div className="flex flex-col items-center mb-8">
+            <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 mb-4 transition-transform duration-300 hover:scale-105">
+              <FiCode className="w-7 h-7 text-white" />
+            </div>
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+              Portfolio Builder
+            </h1>
+            <p className="text-slate-500 text-sm mt-1.5 text-center">
+              Sign in with GitHub to build and deploy your portfolio
+            </p>
+          </div>
+
+          {/* Feature pills */}
+          <div className="flex items-center justify-center gap-3 mb-8 flex-wrap">
+            {[
+              { icon: FiZap, label: "Live Preview" },
+              { icon: FiLayout, label: "4 Themes" },
+              { icon: FiGlobe, label: "GitHub Pages" },
+            ].map((f) => (
+              <div
+                key={f.label}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-full text-xs text-slate-500 font-medium"
+              >
+                <f.icon className="w-3 h-3 text-blue-500" />
+                {f.label}
+              </div>
+            ))}
+          </div>
+
+          {/* Error */}
+          {error && (
+            <div className="mb-5 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
+              {error}
+            </div>
+          )}
+
+          {/* GitHub Sign In Button */}
+          <button
+            onClick={handleSignIn}
+            disabled={isLoading}
+            className="group w-full inline-flex items-center justify-center gap-3 px-5 py-3.5 bg-slate-900 hover:bg-slate-700 text-white font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-slate-200 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
+          >
+            {isLoading ? (
+              <>
+                <svg
+                  className="animate-spin h-5 w-5 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                  />
+                </svg>
+                Redirecting to GitHub...
+              </>
+            ) : (
+              <>
+                <SiGithub className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
+                Continue with GitHub
+              </>
+            )}
+          </button>
+
+          {/* Scope note */}
+          <p className="text-center text-xs text-slate-400 mt-5 leading-relaxed">
+            We request{" "}
+            <span className="font-medium text-slate-500">repo access</span> to
+            deploy your portfolio to GitHub Pages.
+            <br />
+            Your code is never modified.
           </p>
         </div>
-
-        {/* Error */}
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
-            {error}
-          </div>
-        )}
-
-        {/* GitHub Sign In Button */}
-        <Button
-          onClick={handleSignIn}
-          loading={isLoading}
-          fullWidth
-          size="lg"
-          className="bg-slate-900 hover:bg-slate-800 text-white border-0 shadow-md"
-        >
-          {!isLoading && (
-            /* GitHub icon */
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-          )}
-          {isLoading ? "Signing in..." : "Continue with GitHub"}
-        </Button>
-
-        {/* Info note */}
-        <p className="text-center text-xs text-slate-400 mt-6 leading-relaxed">
-          We request{" "}
-          <span className="font-medium text-slate-500">repo access</span> to
-          deploy your portfolio to GitHub Pages.
-          <br />
-          Your code is never modified.
-        </p>
       </div>
 
       {/* Back link */}
-      <p className="text-center text-sm text-slate-400 mt-4">
-        <Link href="/" className="hover:text-slate-600 transition-colors">
-          ← Back to home
+      <p className="text-center text-sm text-slate-400 mt-5">
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-1.5 hover:text-slate-600 transition-colors duration-200"
+        >
+          <FiArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          Back to home
         </Link>
       </p>
     </div>
