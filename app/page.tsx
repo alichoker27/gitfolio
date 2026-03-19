@@ -269,7 +269,6 @@ export default async function LandingPage() {
       {/* ── Footer ── */}
       <footer className="relative z-10 border-t border-slate-100 py-8 text-center text-sm text-slate-400">
         <div className="flex items-center justify-center gap-1">
-          <FiPackage className="w-4 h-4" />
           <span>
             Ali Choker, Software Engineer. All rights reserved © 2026.
           </span>
