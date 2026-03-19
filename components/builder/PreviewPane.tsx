@@ -147,12 +147,21 @@ export function PreviewPane({ data, theme }: PreviewPaneProps) {
       </div>
 
       {/* ── Preview area ── */}
-      <div className="flex-1 overflow-auto flex items-start justify-center p-4">
+      <div
+        className={`flex-1 flex justify-center overflow-hidden ${
+          viewport === "desktop"
+            ? "p-0"
+            : "p-4 py-6 items-center bg-slate-100/50"
+        }`}
+      >
         <div
-          className="relative bg-white shadow-lg rounded-lg overflow-hidden transition-all duration-300"
+          className={`relative bg-white transition-all duration-300 ${
+            viewport === "desktop"
+              ? "w-full h-full"
+              : "h-full shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-slate-900/10"
+          }`}
           style={{
-            width: viewportWidths[viewport],
-            minHeight: "100%",
+            width: viewport === "desktop" ? "100%" : viewportWidths[viewport],
           }}
         >
           {/* Loading overlay */}
@@ -166,8 +175,7 @@ export function PreviewPane({ data, theme }: PreviewPaneProps) {
           <iframe
             ref={iframeRef}
             title="Portfolio Preview"
-            className="w-full border-0"
-            style={{ height: "calc(100vh - 160px)", minHeight: "600px" }}
+            className="w-full h-full border-0 block"
             sandbox="allow-same-origin allow-scripts"
             aria-label="Live portfolio preview"
           />
