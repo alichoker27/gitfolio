@@ -20,6 +20,8 @@ import {
   FiGlobe,
   FiExternalLink,
 } from "react-icons/fi";
+import { MdOutlineDeveloperMode } from "react-icons/md";
+
 import { SiGithub } from "react-icons/si";
 
 export default async function LandingPage() {
@@ -251,6 +253,7 @@ export default async function LandingPage() {
                 LinkedIn
                 <FiExternalLink className="w-3 h-3 opacity-40 group-hover:opacity-100" />
               </a>
+
               <a
                 href="https://github.com/alichoker27"
                 target="_blank"
@@ -260,6 +263,17 @@ export default async function LandingPage() {
                 <SiGithub className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                 GitHub
                 <FiExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />
+              </a>
+
+              <a
+                href="https://alichoker27.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 shadow-sm hover:shadow-md"
+              >
+                <MdOutlineDeveloperMode className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+                Portfolio
+                <MdOutlineDeveloperMode className="w-3 h-3 opacity-40 group-hover:opacity-100" />
               </a>
             </div>
           </div>
