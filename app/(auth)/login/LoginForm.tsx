@@ -20,7 +20,9 @@ export function LoginForm() {
     try {
       setIsLoading(true);
       setError(null);
-      await signIn("github", { redirectTo: "/builder" });
+      // callbackUrl is the correct option for client-side signIn from next-auth/react.
+      // redirectTo is a server-side-only option.
+      await signIn("github", { callbackUrl: "/builder" });
     } catch {
       setError("Something went wrong. Please try again.");
       setIsLoading(false);
