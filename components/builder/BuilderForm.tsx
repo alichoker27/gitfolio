@@ -404,6 +404,38 @@ export function BuilderForm({
                       Add
                     </Button>
                   </div>
+
+                  {/* Suggested Tech Stack */}
+                  <div className="flex flex-col gap-2 mt-3">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                      Suggested
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        "React",
+                        "Next.js",
+                        "TypeScript",
+                        "Tailwind CSS",
+                        "Node.js",
+                        "MongoDB",
+                      ].map((tech) => (
+                        <button
+                          key={tech}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (!newProject.techStack.includes(tech)) {
+                              setNewProject((p) => ({ ...p, techStack: [...p.techStack, tech] }));
+                            }
+                          }}
+                          disabled={newProject.techStack.includes(tech)}
+                          className="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 hover:-translate-y-0.5 hover:shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:-translate-y-0 disabled:hover:shadow-none"
+                        >
+                          + {tech}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   {newProject.techStack.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {newProject.techStack.map((t) => (
