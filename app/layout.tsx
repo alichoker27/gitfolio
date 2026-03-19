@@ -9,6 +9,7 @@
  * SessionProvider is wrapped in a "use client" Providers component
  * because Client Components cannot be used directly in Server Components.
  */
+//Note
 
 import type { Metadata } from "next";
 import { Providers } from "@/components/ui/Providers";
