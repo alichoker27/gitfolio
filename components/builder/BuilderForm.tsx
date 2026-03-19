@@ -79,6 +79,31 @@ const THEME_OPTIONS: {
   },
 ];
 
+// ── CSS Snippets ───────────────────────────────────────────────
+
+const CSS_SNIPPETS = [
+  {
+    label: "Soft Shadows",
+    code: ".project, .skill { box-shadow: 0 8px 30px rgba(0,0,0,0.06); border: none !important; }",
+  },
+  {
+    label: "Pill Elements",
+    code: ".skill, a, .role { border-radius: 9999px !important; } .project { border-radius: 24px !important; }",
+  },
+  {
+    label: "Large Typography",
+    code: "body { font-size: 110%; } h1 { font-size: 3.5rem !important; }",
+  },
+  {
+    label: "Neon Hover",
+    code: ".project:hover, .skill:hover { box-shadow: 0 0 20px currentColor; transform: scale(1.03) !important; z-index: 10; }",
+  },
+  {
+    label: "Glassmorphism Cards",
+    code: ".project { background: rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3) !important; }",
+  },
+];
+
 // ── Props ──────────────────────────────────────────────────────
 
 interface BuilderFormProps {
@@ -563,6 +588,42 @@ export function BuilderForm({
                 showCount
                 helperText="Advanced: override any theme styles with custom CSS."
               />
+              
+              <div className="mt-4">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                  Or pick a ready-to-use snippet
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {CSS_SNIPPETS.map((snippet) => (
+                    <button
+                      key={snippet.label}
+                      onClick={() => {
+                        const currentVal = data.customCSS || "";
+                        if (!currentVal.includes(snippet.code)) {
+                          update({
+                            customCSS: currentVal
+                              ? currentVal + "\n\n/* " + snippet.label + " */\n" + snippet.code
+                              : "/* " + snippet.label + " */\n" + snippet.code,
+                          });
+                        }
+                      }}
+                      className="inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium bg-slate-100 border border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 hover:-translate-y-0.5 transition-all"
+                      title={snippet.code}
+                    >
+                      + {snippet.label}
+                    </button>
+                  ))}
+                  
+                  {data.customCSS && (
+                    <button
+                      onClick={() => update({ customCSS: "" })}
+                      className="inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium bg-red-50 text-red-600 hover:bg-red-100 transition-colors ml-auto"
+                    >
+                      Clear CSS
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         );
