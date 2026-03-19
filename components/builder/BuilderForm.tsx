@@ -195,7 +195,7 @@ export function BuilderForm({
               rows={5}
               maxLength={1000}
               showCount
-              helperText="Keep it concise — 2 to 4 sentences works best."
+              helperText="Keep it concise 2 to 4 sentences works best."
             />
           </div>
         );
