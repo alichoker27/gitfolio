@@ -20,6 +20,8 @@ import { minimalTemplate } from "./minimal";
 import { darkTemplate } from "./dark";
 import { gradientTemplate } from "./gradient";
 import { classicTemplate } from "./classic";
+import { neoTemplate } from "./neo";
+import { aerospaceTemplate } from "./aerospace";
 
 // ── Theme map ──────────────────────────────────────────────────
 
@@ -29,6 +31,8 @@ const THEME_MAP: Record<Theme, string> = {
   dark: darkTemplate,
   gradient: gradientTemplate,
   classic: classicTemplate,
+  neo: neoTemplate,
+  aerospace: aerospaceTemplate,
 };
 
 // ── HTML helpers ───────────────────────────────────────────────
