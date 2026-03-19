@@ -346,21 +346,23 @@ export function BuilderForm({
 
                 {/* Tech stack */}
                 <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Tech Stack</label>
                   <div className="flex gap-2">
-                    <Input
-                      label="Tech Stack"
-                      placeholder="e.g. React, TypeScript"
-                      value={techInput}
-                      onChange={(e) => setTechInput(e.target.value)}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && (e.preventDefault(), addTech())
-                      }
-                    />
+                    <div className="flex-1">
+                      <Input
+                        placeholder="e.g. React, TypeScript"
+                        value={techInput}
+                        onChange={(e) => setTechInput(e.target.value)}
+                        onKeyDown={(e) =>
+                          e.key === "Enter" && (e.preventDefault(), addTech())
+                        }
+                      />
+                    </div>
                     <Button
                       onClick={addTech}
                       variant="secondary"
                       disabled={!techInput.trim()}
-                      className="shrink-0 self-end"
+                      className="shrink-0 self-start mt-0"
                     >
                       Add
                     </Button>
