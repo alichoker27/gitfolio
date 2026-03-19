@@ -565,7 +565,7 @@ export function BuilderForm({
   return (
     <div className="flex flex-col h-full">
       {/* ── Header ── */}
-      <div className="px-5 py-4 border-b border-slate-200 bg-white shrink-0">
+      <div className="px-5 h-20 border-b border-slate-200 bg-white shrink-0 flex flex-col justify-center">
         <h2 className="text-base font-semibold text-slate-900">
           Portfolio Builder
         </h2>
@@ -596,7 +596,7 @@ export function BuilderForm({
       </div>
 
       {/* ── Footer — navigation + save ── */}
-      <div className="px-5 py-4 border-t border-slate-200 bg-white shrink-0 flex items-center justify-between gap-3">
+      <div className="px-5 h-20 border-t border-slate-200 bg-white shrink-0 flex items-center justify-between gap-3">
         <Button
           variant="ghost"
           onClick={goPrev}

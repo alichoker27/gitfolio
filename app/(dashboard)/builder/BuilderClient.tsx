@@ -80,9 +80,9 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
   // ── Render ────────────────────────────────────────────────────
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden">
+    <div className="flex flex-col lg:flex-row lg:h-[calc(100vh-64px)] lg:overflow-hidden min-h-[calc(100vh-64px)]">
       {/* ── Left Panel: Form ── */}
-      <div className="w-full max-w-md lg:max-w-lg xl:max-w-xl shrink-0 flex flex-col border-r border-slate-200 bg-white overflow-hidden">
+      <div className="w-full lg:max-w-lg xl:max-w-xl shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 bg-white lg:overflow-hidden h-[600px] lg:h-full">
         <BuilderForm
           data={data}
           onChange={setData}
@@ -106,16 +106,16 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
       </div>
 
       {/* ── Right Panel: Split into preview + deploy ── */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col lg:overflow-hidden h-[800px] lg:h-full">
         {/* Preview — takes most of the space */}
         <div className="flex-1 overflow-hidden">
           <PreviewPane data={data} theme={data.theme} />
         </div>
 
         {/* Deploy section — fixed at bottom of right panel */}
-        <div className="shrink-0 border-t border-slate-200 bg-white p-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="min-w-0">
+        <div className="shrink-0 lg:h-20 py-4 lg:py-0 border-t border-slate-200 bg-white px-4 flex flex-col justify-center">
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
+            <div className="min-w-0 flex-1 text-center sm:text-left">
               <p className="text-sm font-semibold text-slate-800">
                 Ready to go live?
               </p>
@@ -123,7 +123,7 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
                 Deploys to {username}.github.io/my-portfolio
               </p>
             </div>
-            <div className="shrink-0 w-64">
+            <div className="shrink-0 w-full sm:w-[280px]">
               <DeployButton
                 data={data}
                 theme={data.theme}
