@@ -113,7 +113,7 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
         </div>
 
         {/* Deploy section — fixed at bottom of right panel */}
-        <div className="shrink-0 border-t border-slate-200 bg-white p-4">
+        <div className="shrink-0 h-20 border-t border-slate-200 bg-white px-4 flex flex-col justify-center">
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-slate-800">
