@@ -224,6 +224,41 @@ export function BuilderForm({
               </Button>
             </div>
 
+            {/* Suggested Skills */}
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Suggested
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "React",
+                  "TypeScript",
+                  "Node.js",
+                  "Tailwind CSS",
+                  "Next.js",
+                  "MongoDB",
+                ].map((skill) => (
+                  <button
+                    key={skill}
+                    onClick={() => {
+                      if (
+                        !data.skills.includes(skill) &&
+                        data.skills.length < 30
+                      ) {
+                        update({ skills: [...data.skills, skill] });
+                      }
+                    }}
+                    disabled={
+                      data.skills.includes(skill) || data.skills.length >= 30
+                    }
+                    className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 hover:-translate-y-0.5 hover:shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:-translate-y-0 disabled:hover:shadow-none"
+                  >
+                    + {skill}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {data.skills.length > 0 && (
               <div>
                 <SectionLabel>
@@ -251,7 +286,7 @@ export function BuilderForm({
 
             {data.skills.length === 0 && (
               <p className="text-sm text-slate-400 text-center py-6 border-2 border-dashed border-slate-200 rounded-lg">
-                No skills added yet — type above and press Enter
+                No skills added yet type above and press Enter
               </p>
             )}
           </div>
