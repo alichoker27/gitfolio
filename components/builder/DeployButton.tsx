@@ -41,7 +41,6 @@ export function DeployButton({
   const [state, setState] = useState<DeployState>("idle");
   const [result, setResult] = useState<DeployResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string>("");
-  const repoName = "my-gitfolio"; // Rebranded default repo name
   const [statusText, setStatusText] = useState<string>("");
 
   async function handleDeploy() {
