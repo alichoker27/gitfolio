@@ -111,6 +111,7 @@ interface BuilderFormProps {
   onChange: (data: PortfolioData) => void;
   onSave: () => Promise<void>;
   isSaving: boolean;
+  onTogglePreview?: () => void;
 }
 
 // ── Component ──────────────────────────────────────────────────
@@ -120,6 +121,7 @@ export function BuilderForm({
   onChange,
   onSave,
   isSaving,
+  onTogglePreview,
 }: BuilderFormProps) {
   const [currentStep, setCurrentStep] = useState<FormStep>("basic");
   const [skillInput, setSkillInput] = useState("");
@@ -682,8 +684,21 @@ export function BuilderForm({
       {/* ── Body ── */}
       <div className="flex flex-1 overflow-hidden">
         {/* Step navigator */}
-        <div className="w-44 shrink-0 border-r border-slate-100 bg-slate-50 p-3 overflow-y-auto">
+        <div className="w-44 shrink-0 border-r border-slate-100 bg-slate-50 p-3 overflow-y-auto flex flex-col justify-between">
           <StepNav currentStep={currentStep} onStepClick={setCurrentStep} />
+          
+          {onTogglePreview && (
+            <button
+              onClick={onTogglePreview}
+              className="mt-8 lg:hidden w-full bg-slate-900 text-white rounded-xl px-4 py-3 shadow-md flex flex-col items-center justify-center gap-1.5 font-semibold text-[11px] uppercase tracking-wider hover:bg-slate-800 transition-all active:scale-95 border border-slate-700"
+            >
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              See Preview
+            </button>
+          )}
         </div>
 
         {/* Step content */}
