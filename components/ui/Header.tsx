@@ -11,7 +11,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "@/lib/auth-client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaGithub } from "react-icons/fa";
 import { RiCodeSSlashFill } from "react-icons/ri";
 
@@ -19,11 +19,19 @@ export function Header() {
   const { data: session } = useSession();
   const pathname = usePathname();
   const [signingOut, setSigningOut] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   async function handleSignOut() {
     setSigningOut(true);
     await signOut({ redirectTo: "/" });
   }
+
+  // Pre-render nothing on server to avoid hydration mismatch with stale cache
+  if (!mounted) return <header className="h-16 bg-white border-b border-slate-200" />;
 
   const navLinks = [
     { href: "/builder", label: "Builder" },
