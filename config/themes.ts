@@ -73,6 +73,24 @@ export const THEMES: ThemeMeta[] = [
     bgColor: "#f4f4f0",
     bestFor: "Senior & enterprise developers",
   },
+  {
+    id: "aerospace",
+    label: "Aerospace",
+    description: "Cinematic space HUD",
+    gradient: "from-slate-950 to-blue-950",
+    primaryColor: "#00d4ff",
+    bgColor: "#00000f",
+    bestFor: "Systems & embedded developers",
+  },
+  {
+    id: "neo",
+    label: "Neo",
+    description: "Cyberpunk & neon grid",
+    gradient: "from-cyan-950 to-slate-950",
+    primaryColor: "#00ffe7",
+    bgColor: "#02060c",
+    bestFor: "Hackers, security & creative devs",
+  },
 ];
 
 /**
