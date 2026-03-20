@@ -18,7 +18,6 @@ import type {
   GitHubRepo,
   GitHubFileRequest,
   GitHubFileResponse,
-  GitHubPages,
 } from "@/types/github";
 
 // ── Constants ──────────────────────────────────────────────────
