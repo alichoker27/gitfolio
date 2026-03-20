@@ -19,6 +19,8 @@ import {
   FiGlobe,
   FiExternalLink,
 } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
+import { RiCodeSSlashFill } from "react-icons/ri";
 import { MdOutlineDeveloperMode } from "react-icons/md";
 
 import { SiGithub } from "react-icons/si";
@@ -42,14 +44,25 @@ export default async function LandingPage() {
 
       {/* ── Nav ── */}
       <nav className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-slate-100 max-w-6xl mx-auto">
-        <div className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-md shadow-blue-100 transition-transform duration-200 group-hover:scale-110">
-            <FiCode className="w-4 h-4 text-white" />
+        <div className="flex items-center gap-3 group cursor-pointer">
+          {/* The Custom Icon Combo Container */}
+          <div className="relative flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+            {/* Background/Base Icon (Navy Purple/Black) */}
+            <FaGithub className="w-9 h-9 text-[#1e1b4b]" />
+
+            {/* Overlapping Code Icon (Bright Blue) */}
+            <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm">
+              <RiCodeSSlashFill className="w-5 h-5 text-blue-600" />
+            </div>
           </div>
-          <span className="font-bold text-slate-900 text-lg tracking-tight">
-            Portfolio Builder
+
+          {/* The Multi-color Typography */}
+          <span className="font-bold text-xl tracking-tight">
+            <span className="text-[#1e1b4b]">Git</span>
+            <span className="text-blue-600">Folio</span>
           </span>
         </div>
+
         <Link
           href="/login"
           className="group inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-all duration-200 hover:shadow-md hover:shadow-blue-200 hover:gap-3"

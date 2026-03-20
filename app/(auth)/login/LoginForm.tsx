@@ -19,6 +19,8 @@ import {
   FiLayout,
   FiGlobe,
 } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
+import { RiCodeSSlashFill } from "react-icons/ri";
 import { SiGithub } from "react-icons/si";
 
 export function LoginForm() {
@@ -46,11 +48,17 @@ export function LoginForm() {
         <div className="p-8">
           {/* Logo + brand */}
           <div className="flex flex-col items-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 mb-4 transition-transform duration-300 hover:scale-105">
-              <FiCode className="w-7 h-7 text-white" />
+            <div className="relative flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+              {/* Background/Base Icon (Navy Purple/Black) */}
+              <FaGithub className="w-9 h-9 text-[#1e1b4b]" />
+
+              {/* Overlapping Code Icon (Bright Blue) */}
+              <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm">
+                <RiCodeSSlashFill className="w-5 h-5 text-blue-600" />
+              </div>
             </div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Portfolio Builder
+              GitFolio
             </h1>
             <p className="text-slate-500 text-sm mt-1.5 text-center">
               Sign in with GitHub to build and deploy your portfolio
