@@ -118,6 +118,19 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
 
         {/* Deploy section — fixed at bottom of right panel */}
         <div className="shrink-0 min-h-[80px] py-4 border-t border-slate-200 bg-white px-4 flex flex-col justify-center transition-all duration-300">
+          {/* Mobile: Back to Editor button */}
+          <div className="lg:hidden w-full mb-4">
+            <button
+              onClick={() => setMobileTab('edit')}
+              className="w-full bg-slate-100 text-slate-900 rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 font-semibold text-sm hover:bg-slate-200 transition-all active:scale-[0.98] border border-slate-200"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Back to Editor
+            </button>
+          </div>
+
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
             <div className="min-w-0 flex-1 text-center sm:text-left">
               <p className="text-sm font-semibold text-slate-800">
@@ -137,22 +150,6 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
           </div>
         </div>
       </div>
-      
-      {/* ── Mobile View Toggle (Floating Action Button) ── */}
-      {/* Only show 'Edit Details' when in preview mode on mobile */}
-      {mobileTab === 'preview' && (
-        <div className="lg:hidden fixed bottom-6 left-6 z-50">
-          <button
-            onClick={() => setMobileTab('edit')}
-            className="bg-slate-900 text-white rounded-full px-5 py-3 shadow-2xl flex items-center gap-2 font-medium text-sm hover:bg-slate-800 transition-transform active:scale-95 border border-slate-700"
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
-            Edit Details
-          </button>
-        </div>
-      )}
     </div>
   );
 }
