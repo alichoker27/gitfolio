@@ -91,7 +91,7 @@ export async function createRepoIfNotExists(
     method: "POST",
     body: JSON.stringify({
       name: repoName,
-      description: "My developer portfolio — built with Portfolio Builder",
+      description: "my portfolio, built with gitfolio",
       private: false,
       auto_init: true, // Creates main branch with initial README
     }),

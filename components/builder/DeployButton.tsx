@@ -35,7 +35,7 @@ interface DeployButtonProps {
 export function DeployButton({
   data,
   theme,
-  repoName = "my-portfolio",
+  repoName = "my-portfolio", // Reverting to my-portfolio per user request
   onSuccess,
 }: DeployButtonProps) {
   const [state, setState] = useState<DeployState>("idle");
