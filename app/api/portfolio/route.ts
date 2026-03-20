@@ -185,9 +185,10 @@ export async function POST(request: NextRequest) {
  * Delete the user's portfolio, their deployments history,
  * and the GitHub repository itself.
  */
-export async function DELETE(request: NextRequest) {
+export async function DELETE(_request: NextRequest) {
   try {
     const session = await auth();
+    console.log("🗑️ Deletion requested for user:", session?.user?.githubId);
     if (!session?.user?.id) {
       return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
@@ -199,27 +200,46 @@ export async function DELETE(request: NextRequest) {
     }
 
     // 1. Get the latest deployment to find the GitHub repo name
-    const latestDeployment = await Deployment.findOne({ userId: user._id }).sort({ deployedAt: -1 });
+    const latestDeployment = await Deployment.findOne({ userId: user._id }).sort({
+      deployedAt: -1,
+    });
 
     // 2. Delete the GitHub repository if it exists
     if (latestDeployment?.repoFullName && user.githubToken) {
       try {
-        const ghResponse = await fetch(`https://api.github.com/repos/${latestDeployment.repoFullName}`, {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${user.githubToken}`,
-            Accept: "application/vnd.github.v3+json",
-            "X-GitHub-Api-Version": "2022-11-28",
+        const ghResponse = await fetch(
+          `https://api.github.com/repos/${latestDeployment.repoFullName}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${user.githubToken}`,
+              Accept: "application/vnd.github.v3+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+            },
           },
-        });
-        
-        // 204 No Content is success for DELETE. 404 is fine if it was already deleted manually.
+        );
+
+        // 204 No Content is success for DELETE. 404 is fine (already deleted).
         if (!ghResponse.ok && ghResponse.status !== 404) {
-          console.error("Failed to delete GitHub repo:", await ghResponse.text());
-          // We proceed anyway to wipe DB
+          const ghError = await ghResponse.text();
+          console.error("❌ Failed to delete GitHub repo:", ghError);
+          return NextResponse.json(
+            {
+              success: false,
+              error: `GitHub repository deletion failed: ${ghResponse.statusText}. Please ensure you have signed out and signed in again to grant the 'delete_repo' permission.`,
+            },
+            { status: ghResponse.status },
+          );
         }
       } catch (ghErr) {
-        console.error("Error communicating with GitHub API during deletion:", ghErr);
+        console.error("❌ GitHub API communication error:", ghErr);
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Failed to communicate with GitHub API during deletion.",
+          },
+          { status: 502 },
+        );
       }
     }
 
