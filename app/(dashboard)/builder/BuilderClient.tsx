@@ -123,14 +123,14 @@ export function BuilderClient({ initialData, username }: BuilderClientProps) {
                 Ready to go live?
               </p>
               <p className="text-xs text-slate-400 truncate">
-                Deploys to {username}.github.io/my-portfolio
+                Deploys to {username}.github.io/my-gitfolio
               </p>
             </div>
             <div className="shrink-0 w-full lg:w-[280px]">
               <DeployButton
                 data={data}
                 theme={data.theme}
-                repoName="my-portfolio"
+                repoName="my-gitfolio"
               />
             </div>
           </div>
