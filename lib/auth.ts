@@ -39,7 +39,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       authorization: {
         params: {
           // repo scope is required to create repos and push to GitHub Pages
-          scope: "read:user user:email repo",
+          // delete_repo is required to delete the portfolio repository
+          scope: "read:user user:email repo delete_repo",
         },
       },
     }),

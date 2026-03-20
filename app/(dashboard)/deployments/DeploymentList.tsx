@@ -34,18 +34,25 @@ function formatDate(dateStr: string): string {
 export function DeploymentList({ deployments }: DeploymentListProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
   const handleConfirmDelete = async () => {
     try {
       setIsDeleting(true);
+      setError(null);
       const res = await fetch("/api/portfolio", { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed to delete portfolio");
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to delete portfolio");
+      }
+
       setShowDeleteModal(false);
       router.refresh();
-    } catch (error) {
-      console.error(error);
-      alert("An error occurred while deleting the portfolio.");
+    } catch (err) {
+      console.error("Delete error:", err);
+      setError(err instanceof Error ? err.message : "An unexpected error occurred");
     } finally {
       setIsDeleting(false);
     }
@@ -124,9 +131,19 @@ export function DeploymentList({ deployments }: DeploymentListProps) {
                 This cannot be undone.
               </span>
             </p>
+            {error && (
+              <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-xl text-xs text-red-600 leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                <p className="font-bold mb-1">Error:</p>
+                {error}
+              </div>
+            )}
+
             <div className="flex gap-3">
               <button
-                onClick={() => setShowDeleteModal(false)}
+                onClick={() => {
+                  setShowDeleteModal(false);
+                  setError(null);
+                }}
                 disabled={isDeleting}
                 className="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition-colors disabled:opacity-50"
               >
