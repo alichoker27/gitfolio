@@ -12,6 +12,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "@/lib/auth-client";
 import { useState } from "react";
+import { FaGithub } from "react-icons/fa";
+import { RiCodeSSlashFill } from "react-icons/ri";
 
 export function Header() {
   const { data: session } = useSession();
@@ -34,25 +36,25 @@ export function Header() {
         {/* ── Left: Logo + Nav ── */}
         <div className="flex items-center gap-6">
           {/* Logo */}
-          <Link href="/builder" className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-              <svg
-                className="w-4 h-4 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                />
-              </svg>
+          <Link
+            href="/builder"
+            className="flex items-center gap-2.5 shrink-0 group"
+          >
+            <div className="relative flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+              {/* Base Icon: GitHub in Navy Purple */}
+              <FaGithub className="w-9 h-9 text-[#1e1b4b]" />
+
+              {/* Overlay Icon: Code Slashes in Blue */}
+              <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm border border-slate-50">
+                <RiCodeSSlashFill className="w-4 h-4 text-blue-600" />
+              </div>
             </div>
-            <span className="font-bold text-slate-900 hidden sm:block">
-              Portfolio Builder
-            </span>
+
+            <div className="flex flex-col leading-none">
+              <span className="font-bold text-slate-900 hidden sm:block text-lg tracking-tight">
+                Git<span className="text-blue-600">Folio</span>
+              </span>
+            </div>
           </Link>
 
           {/* Nav links */}
