@@ -16,7 +16,6 @@ import {
   FiLinkedin,
   FiArrowRight,
   FiUser,
-  FiPackage,
   FiGlobe,
   FiExternalLink,
 } from "react-icons/fi";
@@ -242,12 +241,12 @@ export default async function LandingPage() {
             </div>
 
             {/* Social links */}
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 w-full sm:w-auto mt-4 sm:mt-0">
               <a
                 href="https://www.linkedin.com/in/ali-choker-b18377245/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 shadow-sm hover:shadow-md"
+                className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-50 border border-blue-200 text-blue-700 text-sm font-semibold rounded-xl hover:bg-blue-100 hover:border-blue-300 transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <FiLinkedin className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                 LinkedIn
@@ -258,7 +257,7 @@ export default async function LandingPage() {
                 href="https://github.com/alichoker27"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-700 transition-all duration-200 shadow-sm hover:shadow-md"
+                className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 border border-slate-800 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <SiGithub className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                 GitHub
@@ -269,11 +268,11 @@ export default async function LandingPage() {
                 href="https://alichoker27.github.io/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 shadow-sm hover:shadow-md"
+                className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold rounded-xl hover:bg-emerald-100 hover:border-emerald-300 transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <MdOutlineDeveloperMode className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
                 Portfolio
-                <MdOutlineDeveloperMode className="w-3 h-3 opacity-40 group-hover:opacity-100" />
+                <FiExternalLink className="w-3 h-3 opacity-40 group-hover:opacity-100" />
               </a>
             </div>
           </div>
