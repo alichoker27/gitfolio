@@ -110,7 +110,7 @@ export interface GitHubPages {
 export interface DeployInput {
   /** The generated HTML string to deploy */
   html: string;
-  /** The GitHub repo name to deploy to — e.g. "my-gitfolio" */
+  /** The GitHub repo name to deploy to — e.g. "my-portfolio" */
   repoName: string;
 }
 
