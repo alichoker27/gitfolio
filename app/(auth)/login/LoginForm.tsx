@@ -7,7 +7,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
@@ -24,8 +25,21 @@ import { RiCodeSSlashFill } from "react-icons/ri";
 import { SiGithub } from "react-icons/si";
 
 export function LoginForm() {
+  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Check for NextAuth errors in the URL
+  useEffect(() => {
+    const authError = searchParams.get("error");
+    if (authError) {
+      if (authError === "OAuthCallback") {
+        setError("Sign in failed. This might be due to incorrect credentials or an expired session.");
+      } else {
+        setError(`Authentication error: ${authError}`);
+      }
+    }
+  }, [searchParams]);
 
   async function handleSignIn() {
     try {
